@@ -93,26 +93,15 @@ def test_the_program_runs_with_the_options_of_its_assistant() -> None:
     assert runner.command(FAKE, "big")[-2:] == ["--model", "big"]
 
 
-def test_in_a_flatpak_the_host_runs_the_program(monkeypatch) -> None:
-    monkeypatch.setattr("kubescope.sdk.flatpak.in_flatpak", lambda: True)
-
-    assert runner.command(FAKE)[:3] == ["flatpak-spawn", "--host", "fake-ai"]
-
-
-def test_the_program_is_found_on_the_system_or_on_the_host(monkeypatch) -> None:
+def test_the_program_is_found_on_the_system(monkeypatch) -> None:
     monkeypatch.setattr(shutil, "which", lambda name, path=None: "/bin/" + name)
     assert runner.is_available(FAKE)
     monkeypatch.setattr(shutil, "which", lambda name, path=None: None)
     assert not runner.is_available(FAKE)
 
-    monkeypatch.setattr(runner, "in_flatpak", lambda: True)
-    monkeypatch.setattr(runner, "host_has", lambda name: name == "fake-ai")
-    assert runner.is_available(FAKE)
-
 
 def test_on_windows_the_program_runs_by_its_whole_name(monkeypatch) -> None:
     monkeypatch.setattr(runner.sys, "platform", "win32")
-    monkeypatch.setattr(runner, "in_flatpak", lambda: False)
     monkeypatch.setattr(
         runner, "find_program", lambda name: "C:\\cli\\" + name + ".cmd"
     )
@@ -309,17 +298,6 @@ def test_a_path_the_person_gave_replaces_the_name_of_the_program(
     runner.CUSTOM_PROGRAMS["fake"] = "~/does-not-exist/fake-ai"
     assert runner.program_of(FAKE).endswith("does-not-exist/fake-ai")
     assert "~" not in runner.program_of(FAKE)
-    assert not runner.is_available(FAKE)
-
-
-def test_in_a_flatpak_the_host_says_whether_a_path_can_be_run(monkeypatch) -> None:
-    monkeypatch.setattr(runner, "in_flatpak", lambda: True)
-    monkeypatch.setattr(runner, "host_has", lambda path: path == "/opt/ai/fake-ai")
-    monkeypatch.setattr(runner, "CUSTOM_PROGRAMS", {"fake": "/opt/ai/fake-ai"})
-
-    assert runner.is_runnable("/opt/ai/fake-ai")
-    assert runner.is_available(FAKE)
-    runner.CUSTOM_PROGRAMS["fake"] = "/nowhere/fake-ai"
     assert not runner.is_available(FAKE)
 
 

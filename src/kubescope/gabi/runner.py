@@ -2,11 +2,11 @@
 
 The app asks one question and shows the answer as it comes. It holds no
 key and never sees the sign-in: the program uses the login the person
-already has, and in a Flatpak the host runs it. These are coding agents,
-so each one is started in its read-only mode, with no saved session and
-from an empty folder, which leaves it unable to change a file or run a
-command on the machine. What differs from one program to another, its
-options and the shape of its output, is an `Assistant` of its own.
+already has. These are coding agents, so each one is started in its
+read-only mode, with no saved session and from an empty folder, which
+leaves it unable to change a file or run a command on the machine. What
+differs from one program to another, its options and the shape of its
+output, is an `Assistant` of its own.
 """
 
 import os
@@ -21,7 +21,6 @@ from pathlib import Path
 from typing import Protocol
 
 from kubescope.sdk.errors import first_line
-from kubescope.sdk.flatpak import host_has, in_flatpak, on_host
 from kubescope.sdk.programs import find_program
 
 from kubescope.gabi.attachments import Attachment
@@ -186,10 +185,7 @@ def program_of(assistant: Assistant) -> str:
 
 
 def is_runnable(path: str) -> bool:
-    """Whether a path is a file that can be run, on this computer or, in a
-    Flatpak, on the host."""
-    if in_flatpak():
-        return host_has(path)
+    """Whether a path is a file that can be run on this computer."""
     return os.path.isfile(path) and os.access(path, os.X_OK)
 
 
@@ -198,8 +194,6 @@ def is_available(assistant: Assistant) -> bool:
     program = program_of(assistant)
     if assistant.key in CUSTOM_PROGRAMS:
         return is_runnable(program)
-    if in_flatpak():
-        return host_has(program)
     return find_program(program) is not None
 
 
@@ -213,7 +207,7 @@ def command(
     options = assistant.image_options if with_images else assistant.options
     assert options is not None
     program = program_of(assistant)
-    if sys.platform == "win32" and not in_flatpak():
+    if sys.platform == "win32":
         # CreateProcess adds only ".exe" to a name, so a ".cmd" must be given whole
         program = find_program(program) or program
     model = model or CUSTOM_MODELS.get(assistant.key)
@@ -221,7 +215,7 @@ def command(
     effort = CUSTOM_EFFORTS.get(assistant.key)
     if effort and assistant.effort_options is not None:
         arguments += assistant.effort_options(effort)
-    return on_host(arguments)
+    return arguments
 
 
 def start_live(

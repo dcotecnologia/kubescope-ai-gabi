@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Removed
+
+- The support of the Flatpak (`kubescope.sdk.flatpak`): KubeScope is no longer distributed as one, so the programs are run directly by @danilogco
+
 ## [1.6.0] - 2026-11-25
 
 ### Added
