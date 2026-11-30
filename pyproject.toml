@@ -25,6 +25,8 @@ dev = [
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "pytest-sugar>=1.1.1",
+    "pytest-xdist>=3.8.0",
     "pyright>=1.1.414",
     "ruff>=0.17.6",
 ]
@@ -44,7 +46,7 @@ namespaces = true
 [tool.pytest.ini_options]
 minversion = "9.0"
 testpaths = ["tests"]
-addopts = "--import-mode=importlib --cov=kubescope.gabi --log-level=WARN --strict-markers --tb=short --cov-report=term-missing --cov-report=xml --cov-fail-under=100 --cov-config=pyproject.toml"
+addopts = "-n 3 --import-mode=importlib --cov=kubescope.gabi --log-level=WARN --strict-markers --tb=short --cov-report=term-missing --cov-report=xml --cov-fail-under=100 --cov-config=pyproject.toml"
 
 [tool.coverage.report]
 show_missing = true
