@@ -4,9 +4,11 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
-### Removed
+## [1.6.1] - 2026-11-30
 
-- The support of the Flatpak (`kubescope.sdk.flatpak`): KubeScope is no longer distributed as one, so the programs are run directly by @danilogco
+### Fixed
+
+- The extension could not be loaded by a KubeScope that no longer carries `kubescope.sdk.flatpak` (KubeScope is no longer distributed as a Flatpak): the programs are run directly by @danilogco
 
 ## [1.6.0] - 2026-11-25
 
@@ -87,7 +89,8 @@ All notable changes to this project will be documented in this file. The format 
 
 - Gabi as an extension of her own project, written against the KubeScope SDK only: the chat in the corner of the window, her section of the Settings, her shortcut and the terminal commands `chat` and `assistant`
 
-[Unreleased]: https://github.com/dcotecnologia/kubescope-ai-gabi/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/dcotecnologia/kubescope-ai-gabi/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/dcotecnologia/kubescope-ai-gabi/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/dcotecnologia/kubescope-ai-gabi/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/dcotecnologia/kubescope-ai-gabi/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/dcotecnologia/kubescope-ai-gabi/compare/v1.4.0...v1.5.0
