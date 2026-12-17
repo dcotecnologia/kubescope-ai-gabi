@@ -1,0 +1,35 @@
+# What cargo-deny checks of the dependencies: known vulnerabilities, licenses we can
+# ship, and where the code comes from. `make deny` runs it.
+
+[graph]
+all-features = true
+
+[advisories]
+# a yanked version of a crate is a failure too
+yanked = "deny"
+
+[licenses]
+# what a dependency may be licensed under: permissive licenses only
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "CC0-1.0",
+    "BSL-1.0",
+]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# the SDK of this project, from its own repository
+allow-git = ["https://github.com/dcotecnologia/kubescope-sdk"]

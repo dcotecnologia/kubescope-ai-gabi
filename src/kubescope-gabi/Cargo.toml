@@ -10,9 +10,12 @@ authors = ["DCO Tecnologia"]
 name = "kubescope_gabi"
 crate-type = ["cdylib", "rlib"]
 
+[lints]
+workspace = true
+
 [dependencies]
 base64 = "0.22"
-kubescope-sdk = { git = "https://github.com/dcotecnologia/kubescope-sdk", branch = "feat/rust-core" }
+kubescope-sdk = { version = "2.0.0", git = "https://github.com/dcotecnologia/kubescope-sdk", branch = "feat/rust-core" }
 tempfile = "3"
 toml = "0.8"
 thiserror = "2"

@@ -1,0 +1,19 @@
+{
+    "configurations": [
+        {
+            "args": [],
+            "cargo": {
+                "args": [
+                    "test",
+                    "--no-run",
+                    "--workspace"
+                ]
+            },
+            "cwd": "${workspaceFolder}",
+            "name": "Unit tests",
+            "request": "launch",
+            "type": "lldb"
+        }
+    ],
+    "version": "0.2.0"
+}
