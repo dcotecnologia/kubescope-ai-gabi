@@ -14,10 +14,10 @@ crate-type = ["cdylib", "rlib"]
 workspace = true
 
 [dependencies]
-base64 = "0.22"
+base64 = "0.23"
 kubescope-sdk = { version = "2.0.0", git = "https://github.com/dcotecnologia/kubescope-sdk", branch = "feat/rust-core" }
 tempfile = "3"
-toml = "0.8"
+toml = "1"
 thiserror = "2"
 serde_json = { version = "1", features = ["preserve_order"] }
 
