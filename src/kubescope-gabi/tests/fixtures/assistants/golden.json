@@ -1,0 +1,456 @@
+{
+    "claude": {
+        "guide": [
+            "https://code.claude.com/docs/pt/quickstart",
+            "https://code.claude.com/docs/pt/quickstart",
+            "https://code.claude.com/docs/en/quickstart",
+            "https://code.claude.com/docs/en/quickstart"
+        ],
+        "image_options": [
+            "-p",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--include-partial-messages",
+            "--tools",
+            "",
+            "--no-session-persistence",
+            "--strict-mcp-config",
+            "--disable-slash-commands",
+            "--setting-sources",
+            "",
+            "--system-prompt",
+            "S",
+            "--model",
+            "opus",
+            "--input-format",
+            "stream-json"
+        ],
+        "image_payload": "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": [{\"type\": \"image\", \"source\": {\"type\": \"base64\", \"media_type\": \"image/png\", \"data\": \"AQID\"}}, {\"type\": \"image\", \"source\": {\"type\": \"base64\", \"media_type\": \"image/jpeg\", \"data\": \"aGVsbG8gd29ybGQ=\"}}, {\"type\": \"text\", \"text\": \"why \\u00e9?\"}]}}\n",
+        "lines": [
+            {
+                "line": "{\"type\": \"stream_event\", \"event\": {\"delta\": {\"type\": \"text_delta\", \"text\": \"hi \\u00e9\"}}}",
+                "parsed": [
+                    "hi é",
+                    ""
+                ],
+                "result": false,
+                "usage": null
+            },
+            {
+                "line": "{\"type\": \"result\", \"is_error\": true, \"result\": \"boom\"}",
+                "parsed": [
+                    "",
+                    "boom"
+                ],
+                "result": true,
+                "usage": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    null,
+                    0
+                ]
+            },
+            {
+                "line": "{\"type\": \"result\", \"is_error\": true}",
+                "parsed": [
+                    "",
+                    "The assistant failed"
+                ],
+                "result": true,
+                "usage": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    null,
+                    0
+                ]
+            },
+            {
+                "line": "{\"type\": \"result\", \"is_error\": false, \"result\": \"ok\", \"total_cost_usd\": 0.0123, \"usage\": {\"input_tokens\": 10, \"output_tokens\": 20, \"cache_read_input_tokens\": 30, \"cache_creation_input_tokens\": 40, \"cache_creation\": {\"ephemeral_1h_input_tokens\": 5, \"ephemeral_5m_input_tokens\": 6}}}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "result": true,
+                "usage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    0.0123,
+                    3600
+                ]
+            },
+            {
+                "line": "{\"type\": \"result\", \"usage\": {\"input_tokens\": 1, \"cache_creation\": {\"ephemeral_5m_input_tokens\": 2}}}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "result": true,
+                "usage": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    null,
+                    300
+                ]
+            },
+            {
+                "line": "{\"type\": \"result\", \"usage\": {\"input_tokens\": -1, \"output_tokens\": true, \"cache_read_input_tokens\": 2.5}, \"total_cost_usd\": 3}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "result": true,
+                "usage": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    3.0,
+                    0
+                ]
+            },
+            {
+                "line": "{\"type\": \"result\", \"total_cost_usd\": \"free\"}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "result": true,
+                "usage": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    null,
+                    0
+                ]
+            },
+            {
+                "line": "{\"type\": \"system\"}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "result": false,
+                "usage": null
+            },
+            {
+                "line": "{\"event\": {\"delta\": {\"text\": 3}}}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "result": false,
+                "usage": null
+            },
+            {
+                "line": "[1]",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "result": false,
+                "usage": null
+            },
+            {
+                "line": "not json",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "result": false,
+                "usage": null
+            },
+            {
+                "line": "",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "result": false,
+                "usage": null
+            }
+        ],
+        "options": [
+            [
+                "-p",
+                "--output-format",
+                "stream-json",
+                "--verbose",
+                "--include-partial-messages",
+                "--tools",
+                "",
+                "--no-session-persistence",
+                "--strict-mcp-config",
+                "--disable-slash-commands",
+                "--setting-sources",
+                "",
+                "--system-prompt",
+                "S é"
+            ],
+            [
+                "-p",
+                "--output-format",
+                "stream-json",
+                "--verbose",
+                "--include-partial-messages",
+                "--tools",
+                "",
+                "--no-session-persistence",
+                "--strict-mcp-config",
+                "--disable-slash-commands",
+                "--setting-sources",
+                "",
+                "--system-prompt",
+                "S é",
+                "--model",
+                "opus"
+            ]
+        ]
+    },
+    "codex": {
+        "compose": "[Instructions]\nbe kind\n\n[Conversation]\nq é",
+        "guide": "https://learn.chatgpt.com/docs/codex/cli#getting-started",
+        "image_files": [
+            "--image",
+            "/a.png",
+            "--image",
+            "/b.png"
+        ],
+        "lines": [
+            {
+                "line": "{\"type\": \"item.completed\", \"item\": {\"type\": \"agent_message\", \"text\": \"Answer \\u00e9\"}}",
+                "parsed": [
+                    "Answer é\n\n",
+                    ""
+                ],
+                "usage": null
+            },
+            {
+                "line": "{\"type\": \"item.completed\", \"item\": {\"type\": \"agent_message\", \"text\": \"\"}}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "usage": null
+            },
+            {
+                "line": "{\"type\": \"item.completed\", \"item\": {\"type\": \"reasoning\", \"text\": \"x\"}}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "usage": null
+            },
+            {
+                "line": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"nope\"}}",
+                "parsed": [
+                    "",
+                    "nope"
+                ],
+                "usage": null
+            },
+            {
+                "line": "{\"type\": \"turn.failed\"}",
+                "parsed": [
+                    "",
+                    "The assistant failed"
+                ],
+                "usage": null
+            },
+            {
+                "line": "{\"type\": \"turn.completed\", \"usage\": {\"input_tokens\": 100, \"cached_input_tokens\": 30, \"output_tokens\": 7}}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "usage": [
+                    70,
+                    7,
+                    30,
+                    0,
+                    null,
+                    0
+                ]
+            },
+            {
+                "line": "{\"type\": \"turn.completed\", \"usage\": {\"input_tokens\": 10, \"cached_input_tokens\": 30}}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "usage": [
+                    0,
+                    0,
+                    30,
+                    0,
+                    null,
+                    0
+                ]
+            },
+            {
+                "line": "{\"type\": \"turn.completed\"}",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "usage": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    null,
+                    0
+                ]
+            },
+            {
+                "line": "garbage",
+                "parsed": [
+                    "",
+                    ""
+                ],
+                "usage": null
+            }
+        ],
+        "options": [
+            [
+                "exec",
+                "--json",
+                "--color",
+                "never",
+                "--sandbox",
+                "read-only",
+                "--ephemeral",
+                "--skip-git-repo-check",
+                "--ignore-user-config",
+                "--ignore-rules",
+                "-C",
+                "/tmp",
+                "-c",
+                "web_search=\"disabled\"",
+                "-c",
+                "features.shell_tool=false",
+                "-c",
+                "features.unified_exec=false",
+                "-c",
+                "features.view_image=false",
+                "-c",
+                "features.apps=false",
+                "-c",
+                "features.plugins=false",
+                "-c",
+                "features.remote_plugin=false",
+                "-c",
+                "features.hooks=false",
+                "-c",
+                "features.browser_use=false",
+                "-c",
+                "features.browser_use_external=false",
+                "-c",
+                "features.browser_use_full_cdp_access=false",
+                "-c",
+                "features.computer_use=false",
+                "-c",
+                "features.in_app_browser=false",
+                "-c",
+                "features.in_app_local_automation=false",
+                "-c",
+                "features.image_generation=false",
+                "-c",
+                "features.multi_agent=false",
+                "-c",
+                "features.skill_mcp_dependency_install=false",
+                "-c",
+                "features.sleep_tool=false"
+            ],
+            [
+                "exec",
+                "--json",
+                "--color",
+                "never",
+                "--sandbox",
+                "read-only",
+                "--ephemeral",
+                "--skip-git-repo-check",
+                "--ignore-user-config",
+                "--ignore-rules",
+                "-C",
+                "/tmp",
+                "-c",
+                "web_search=\"disabled\"",
+                "-c",
+                "features.shell_tool=false",
+                "-c",
+                "features.unified_exec=false",
+                "-c",
+                "features.view_image=false",
+                "-c",
+                "features.apps=false",
+                "-c",
+                "features.plugins=false",
+                "-c",
+                "features.remote_plugin=false",
+                "-c",
+                "features.hooks=false",
+                "-c",
+                "features.browser_use=false",
+                "-c",
+                "features.browser_use_external=false",
+                "-c",
+                "features.browser_use_full_cdp_access=false",
+                "-c",
+                "features.computer_use=false",
+                "-c",
+                "features.in_app_browser=false",
+                "-c",
+                "features.in_app_local_automation=false",
+                "-c",
+                "features.image_generation=false",
+                "-c",
+                "features.multi_agent=false",
+                "-c",
+                "features.skill_mcp_dependency_install=false",
+                "-c",
+                "features.sleep_tool=false",
+                "-m",
+                "gpt-5"
+            ]
+        ],
+        "temp": "/tmp"
+    },
+    "usage": {
+        "cache_hit": 0.75,
+        "compact": [
+            "0",
+            "999",
+            "1.0k",
+            "12.3k",
+            "1000.0k",
+            "1.0M",
+            "2.5M"
+        ],
+        "empty_cache_hit": 0.0,
+        "sum": [
+            11,
+            22,
+            33,
+            44,
+            0.5,
+            3600
+        ],
+        "sum_context": 88,
+        "truthy": [
+            false,
+            true,
+            true
+        ]
+    }
+}
