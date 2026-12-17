@@ -1,0 +1,20 @@
+[package]
+name = "kubescope-gabi"
+version = "2.0.0"
+edition = "2024"
+description = "Gabi, the AI assistant of Kubescope Next: an extension that asks the coding assistant of your computer about your cluster"
+license = "MIT"
+authors = ["DCO Tecnologia"]
+
+[lib]
+name = "kubescope_gabi"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+base64 = "0.22"
+kubescope-sdk = { git = "https://github.com/dcotecnologia/kubescope-sdk", branch = "feat/rust-core" }
+thiserror = "2"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+tempfile = "3"
