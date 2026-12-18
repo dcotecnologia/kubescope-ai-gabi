@@ -7,6 +7,10 @@ all-features = true
 [advisories]
 # a yanked version of a crate is a failure too
 yanked = "deny"
+ignore = [
+    # chrono has no replacement to move to yet; the app uses it too
+    "RUSTSEC-2026-0543",
+]
 
 [licenses]
 # what a dependency may be licensed under: permissive licenses only
