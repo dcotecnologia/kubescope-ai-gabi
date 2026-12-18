@@ -329,7 +329,7 @@ dependencies = [
 [[package]]
 name = "kubescope-sdk"
 version = "2.0.0"
-source = "git+https://github.com/dcotecnologia/kubescope-sdk?branch=feat%2Frust-core#66640c59e18366d2ce286dc23180a73ff051815e"
+source = "git+https://github.com/dcotecnologia/kubescope-sdk?branch=feat%2Frust-core#38b33ab9bf877dfc5e89930496147becfc6d75ed"
 dependencies = [
  "regex",
  "serde_json",

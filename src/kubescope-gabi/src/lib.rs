@@ -14,6 +14,7 @@ pub mod executor;
 pub mod extension;
 pub mod history;
 pub mod knowledge;
+pub mod panel;
 pub mod runner;
 pub mod session;
 pub mod settings;

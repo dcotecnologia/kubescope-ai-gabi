@@ -19,6 +19,10 @@ fn start(context: Arc<dyn Context>) -> Result<(), String> {
         let context = context.clone();
         Arc::new(move |arguments| cli::main(&*context, arguments))
     };
+    // the chat in the window: a failure here (a window without panels) leaves the terminal
+    context
+        .add_chat_panel(crate::panel::chat_panel(context.clone()))
+        .ok();
     for name in ["chat", "assistant"] {
         context
             .add_cli_command(name, run.clone())
