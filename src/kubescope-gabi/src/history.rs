@@ -136,6 +136,21 @@ impl History {
     }
 }
 
+/// Where the app kept the conversations before Gabi was an extension.
+const OLD_NAME: &str = "assistant_history.json";
+
+/// The conversations the app kept for her before she was an extension move to the
+/// folder of her own, once.
+pub fn adopt_old_history(new: &Path) {
+    let old = kubescope_sdk::paths::config_directory().join(OLD_NAME);
+    if old.is_file() && !new.exists() {
+        if let Some(parent) = new.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let _ = std::fs::rename(&old, new);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

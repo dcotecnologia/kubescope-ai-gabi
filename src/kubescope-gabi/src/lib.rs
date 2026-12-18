@@ -7,9 +7,11 @@
 pub mod actions;
 pub mod attachments;
 pub mod claude;
+pub mod cli;
 pub mod codex;
 pub mod dispatch;
 pub mod executor;
+pub mod extension;
 pub mod history;
 pub mod knowledge;
 pub mod runner;
@@ -17,7 +19,45 @@ pub mod session;
 pub mod settings;
 pub mod usage;
 
+use runner::{Assistant, Overrides};
 use serde_json::Value;
+
+/// Every assistant Gabi can ask, Claude Code first.
+pub fn assistants() -> Vec<Assistant> {
+    vec![claude::assistant(), codex::assistant()]
+}
+
+/// The assistants whose program the system has.
+pub fn installed(overrides: &Overrides) -> Vec<Assistant> {
+    assistants()
+        .into_iter()
+        .filter(|assistant| runner::is_available(assistant, overrides))
+        .collect()
+}
+
+/// The program, the model and the effort of each assistant: the ones in the settings,
+/// or else the ones its program is set to use.
+pub fn overrides(settings: &settings::GabiSettings<'_>) -> Overrides {
+    let mut chosen = Overrides {
+        programs: settings.assistant_programs(),
+        ..Overrides::default()
+    };
+    let (models, efforts) = (settings.assistant_models(), settings.assistant_efforts());
+    for one in assistants() {
+        let (model, effort) = one
+            .defaults
+            .map_or_else(Default::default, |defaults| defaults());
+        let model = models.get(one.key).cloned().unwrap_or(model);
+        let effort = efforts.get(one.key).cloned().unwrap_or(effort);
+        if !model.is_empty() {
+            chosen.models.insert(one.key.to_string(), model);
+        }
+        if !effort.is_empty() {
+            chosen.efforts.insert(one.key.to_string(), effort);
+        }
+    }
+    chosen
+}
 
 /// A document as Python's `json.dumps` writes it: ASCII only, with a space after `,`
 /// and `:`.
