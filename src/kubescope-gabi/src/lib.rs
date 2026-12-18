@@ -9,6 +9,7 @@ pub mod attachments;
 pub mod claude;
 pub mod codex;
 pub mod dispatch;
+pub mod executor;
 pub mod history;
 pub mod knowledge;
 pub mod runner;
@@ -20,56 +21,88 @@ use serde_json::Value;
 /// A document as Python's `json.dumps` writes it: ASCII only, with a space after `,`
 /// and `:`.
 pub(crate) fn python_json(value: &Value) -> String {
-    fn write(value: &Value, out: &mut String) {
-        match value {
-            Value::String(text) => {
-                out.push('"');
-                for c in text.chars() {
-                    match c {
-                        '"' => out.push_str("\\\""),
-                        '\\' => out.push_str("\\\\"),
-                        '\n' => out.push_str("\\n"),
-                        '\r' => out.push_str("\\r"),
-                        '\t' => out.push_str("\\t"),
-                        '\u{8}' => out.push_str("\\b"),
-                        '\u{c}' => out.push_str("\\f"),
-                        c if (c as u32) < 0x20 || (c as u32) > 0x7e => {
-                            let mut units = [0u16; 2];
-                            for unit in c.encode_utf16(&mut units) {
-                                out.push_str(&format!("\\u{unit:04x}"));
-                            }
-                        }
-                        c => out.push(c),
-                    }
+    let mut out = String::new();
+    write_json(value, None, 0, &mut out);
+    out
+}
+
+/// A document as `json.dumps(value, indent=2)` writes it.
+pub(crate) fn python_json_indented(value: &Value) -> String {
+    let mut out = String::new();
+    write_json(value, Some(2), 0, &mut out);
+    out
+}
+
+fn write_string(text: &str, out: &mut String) {
+    out.push('"');
+    for c in text.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            '\u{8}' => out.push_str("\\b"),
+            '\u{c}' => out.push_str("\\f"),
+            c if (c as u32) < 0x20 || (c as u32) > 0x7e => {
+                let mut units = [0u16; 2];
+                for unit in c.encode_utf16(&mut units) {
+                    out.push_str(&format!("\\u{unit:04x}"));
                 }
-                out.push('"');
             }
-            Value::Array(items) => {
-                out.push('[');
-                for (i, item) in items.iter().enumerate() {
-                    if i > 0 {
-                        out.push_str(", ");
-                    }
-                    write(item, out);
-                }
-                out.push(']');
-            }
-            Value::Object(map) => {
-                out.push('{');
-                for (i, (key, item)) in map.iter().enumerate() {
-                    if i > 0 {
-                        out.push_str(", ");
-                    }
-                    write(&Value::String(key.clone()), out);
-                    out.push_str(": ");
-                    write(item, out);
-                }
-                out.push('}');
-            }
-            other => out.push_str(&other.to_string()),
+            c => out.push(c),
         }
     }
-    let mut out = String::new();
-    write(value, &mut out);
-    out
+    out.push('"');
+}
+
+/// Where an item of a container starts: after a newline and the indent when there is
+/// one, else after `, ` (not for the first).
+fn start_item(first: bool, indent: Option<usize>, depth: usize, out: &mut String) {
+    match indent {
+        Some(width) => {
+            if !first {
+                out.push(',');
+            }
+            out.push('\n');
+            out.push_str(&" ".repeat(width * (depth + 1)));
+        }
+        None if !first => out.push_str(", "),
+        None => {}
+    }
+}
+
+fn write_json(value: &Value, indent: Option<usize>, depth: usize, out: &mut String) {
+    match value {
+        Value::String(text) => write_string(text, out),
+        Value::Array(items) if !items.is_empty() => {
+            out.push('[');
+            for (i, item) in items.iter().enumerate() {
+                start_item(i == 0, indent, depth, out);
+                write_json(item, indent, depth + 1, out);
+            }
+            if let Some(width) = indent {
+                out.push('\n');
+                out.push_str(&" ".repeat(width * depth));
+            }
+            out.push(']');
+        }
+        Value::Object(map) if !map.is_empty() => {
+            out.push('{');
+            for (i, (key, item)) in map.iter().enumerate() {
+                start_item(i == 0, indent, depth, out);
+                write_string(key, out);
+                out.push_str(": ");
+                write_json(item, indent, depth + 1, out);
+            }
+            if let Some(width) = indent {
+                out.push('\n');
+                out.push_str(&" ".repeat(width * depth));
+            }
+            out.push('}');
+        }
+        Value::Array(_) => out.push_str("[]"),
+        Value::Object(_) => out.push_str("{}"),
+        other => out.push_str(&other.to_string()),
+    }
 }
