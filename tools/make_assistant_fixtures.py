@@ -171,6 +171,7 @@ golden = {
 }
 out = root / "src/kubescope-gabi/tests/fixtures/assistants/golden.json"
 out.write_text(
-    json.dumps(golden, indent=4, ensure_ascii=False) + "\n", encoding="utf-8"
+    json.dumps(golden, indent=4, ensure_ascii=False, sort_keys=True) + "\n",
+    encoding="utf-8",
 )
 print(out)
