@@ -4,10 +4,13 @@
 //! She asks the coding assistant that is already on the computer (Claude Code or
 //! Codex) about the cluster the person looks at.
 
+pub mod actions;
 pub mod attachments;
 pub mod claude;
 pub mod codex;
+pub mod dispatch;
 pub mod history;
+pub mod knowledge;
 pub mod runner;
 pub mod settings;
 pub mod usage;
