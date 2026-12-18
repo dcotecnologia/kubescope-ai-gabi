@@ -13,6 +13,7 @@ pub mod executor;
 pub mod history;
 pub mod knowledge;
 pub mod runner;
+pub mod session;
 pub mod settings;
 pub mod usage;
 
